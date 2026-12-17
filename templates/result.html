@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Quiz Completed!</h1>
+
+    <h2>Your Score: {{ score }} / {{ total }}</h2>
+
+    <h2>Percentage: {{ "%.2f"|format(percentage) }}%</h2>
+
+    <hr>
+
+    <h2>Answer Review</h2>
+
+    {% for result in results %}
+
+        <div>
+            <h3>Question {{ loop.index }}</h3>
+
+            <p>Your Answer: {{ result.selected }}</p>
+
+            <p>Correct Answer: {{ result.correct }}</p>
+
+            {% if result.is_correct %}
+                <p>Correct!</p>
+            {% else %}
+                <p>Incorrect!</p>
+            {% endif %}
+
+            <p>Explanation: {{ result.explanation }}</p>
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+
